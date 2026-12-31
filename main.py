@@ -81,7 +81,8 @@ def main(page: ft.Page):
 
     page.add(
         ft.Container(
-            padding=ft.padding.only(bottom=6),
+            padding=6,
+
             content=ft.Row(
                 [
                     ft.Column(
@@ -94,7 +95,8 @@ def main(page: ft.Page):
                     ft.Container(
                         content=ft.Text("READY", size=11, weight=ft.FontWeight.W_600, color="#93C5FD"),
                         bgcolor="#172554",
-                        padding=ft.padding.symmetric(horizontal=10, vertical=5),
+                        padding=8,
+
                         border_radius=999,
                     ),
                 ],
