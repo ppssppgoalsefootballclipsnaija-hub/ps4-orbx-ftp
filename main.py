@@ -29,13 +29,7 @@ def main(page: ft.Page):
         log_box.value = msg
         page.update()
 
-    def on_picked(e: ft.FilePickerResultEvent):
-        if e.files:
-            file_field.value = e.files[0].path or e.files[0].name
-            page.update()
-
-    picker = ft.FilePicker(on_result=on_picked)
-    page.overlay.append(picker)
+    
 
     def test_ftp(_):
         ip = ip_field.value.strip()
@@ -87,9 +81,9 @@ def main(page: ft.Page):
         ip_field,
         port_field,
         remote_field,
-        ft.Row([
-            ft.Button("Pick dlc.rpf", on_click=lambda _: picker.pick_files(allow_multiple=False)),
-        ]),
+        
+
+        
         file_field,
         ft.Row([
                             
