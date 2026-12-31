@@ -77,26 +77,87 @@ def main(page: ft.Page):
         except Exception as ex:
             set_log(f"Upload failed: {ex}")
 
+    
+
     page.add(
-        ip_field,
-        port_field,
-        remote_field,
-        
-
-        
-        file_field,
-        ft.Row([
-                            
-            ft.Button("Test FTP", on_click=test_ftp),
-            ft.Button("Upload to PS4", on_click=upload_rpf),
-        ]),
-
- 
-        
-        ft.Divider(),
-        log_box,
+        ft.Container(
+            padding=ft.padding.only(bottom=6),
+            content=ft.Row(
+                [
+                    ft.Column(
+                        [
+                            ft.Text("PS4 ORBX FTP", size=20, weight=ft.FontWeight.BOLD, color="#F8FAFC"),
+                            ft.Text("GoldHEN DLC Transfer", size=12, color="#94A3B8"),
+                        ],
+                        spacing=2,
+                    ),
+                    ft.Container(
+                        content=ft.Text("READY", size=11, weight=ft.FontWeight.W_600, color="#93C5FD"),
+                        bgcolor="#172554",
+                        padding=ft.padding.symmetric(horizontal=10, vertical=5),
+                        border_radius=999,
+                    ),
+                ],
+                alignment=ft.MainAxisAlignment.SPACE_BETWEEN,
+            ),
+        ),
+        ft.Card(
+            color="#111827",
+            elevation=0,
+            content=ft.Container(
+                padding=14,
+                content=ft.Column(
+                    [
+                        ft.Text("PS4 Connection", size=13, weight=ft.FontWeight.W_600, color="#E2E8F0"),
+                        ip_field,
+                        port_field,
+                        remote_field,
+                    ],
+                    spacing=10,
+                ),
+            ),
+        ),
+        ft.Card(
+            color="#111827",
+            elevation=0,
+            content=ft.Container(
+                padding=14,
+                content=ft.Column(
+                    [
+                        ft.Text("DLC Package", size=13, weight=ft.FontWeight.W_600, color="#E2E8F0"),
+                        file_field,
+                        ft.Row(
+                            [
+                                ft.Button("Test FTP", on_click=test_ftp, expand=True),
+                                ft.Button("Upload to PS4", on_click=upload_rpf, expand=True),
+                            ],
+                            spacing=10,
+                        ),
+                    ],
+                    spacing=10,
+                ),
+            ),
+        ),
+        ft.Card(
+            color="#111827",
+            elevation=0,
+            content=ft.Container(
+                padding=14,
+                content=ft.Column(
+                    [
+                        ft.Text("Transfer Log", size=13, weight=ft.FontWeight.W_600, color="#E2E8F0"),
+                        ft.Container(
+                            content=log_box,
+                            bgcolor="#060911",
+                            padding=12,
+                            border_radius=8,
+                        ),
+                    ],
+                    spacing=8,
+                ),
+            ),
+        ),
     )
-
-
 ft.run(main)
+
 
