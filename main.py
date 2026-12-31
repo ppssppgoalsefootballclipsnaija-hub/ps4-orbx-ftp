@@ -104,7 +104,7 @@ def main(page: ft.Page):
             ),
         ),
         ft.Card(
-            color="#111827",
+            bgcolor="#111827",
             elevation=0,
             content=ft.Container(
                 padding=14,
@@ -120,7 +120,7 @@ def main(page: ft.Page):
             ),
         ),
         ft.Card(
-            color="#111827",
+            bgcolor="#111827",
             elevation=0,
             content=ft.Container(
                 padding=14,
@@ -141,7 +141,7 @@ def main(page: ft.Page):
             ),
         ),
         ft.Card(
-            color="#111827",
+            bgcolor="#111827",
             elevation=0,
             content=ft.Container(
                 padding=14,
