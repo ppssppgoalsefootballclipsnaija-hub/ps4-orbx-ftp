@@ -88,13 +88,17 @@ def main(page: ft.Page):
         port_field,
         remote_field,
         ft.Row([
-            ft.ElevatedButton("Pick dlc.rpf", on_click=lambda _: picker.pick_files(allow_multiple=False)),
+            ft.Button("Pick dlc.rpf", on_click=lambda _: picker.pick_files(allow_multiple=False)),
         ]),
         file_field,
         ft.Row([
-            ft.ElevatedButton("Test FTP", on_click=test_ftp),
-            ft.ElevatedButton("Upload to PS4", on_click=upload_rpf),
+                            
+            ft.Button("Test FTP", on_click=test_ftp),
+            ft.Button("Upload to PS4", on_click=upload_rpf),
         ]),
+
+ 
+        
         ft.Divider(),
         log_box,
     )
